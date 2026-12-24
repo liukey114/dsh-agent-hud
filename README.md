@@ -1,6 +1,6 @@
 <div align="center">
 
-# Agent HUD
+# DSH Agent HUD
 
 **给 DeepSeek Harness 的桌面悬浮任务胶囊**
 
@@ -17,13 +17,13 @@
 
 ---
 
-![Agent HUD 详细版](docs/images/hero-detailed.png)
+![DSH Agent HUD 详细版](docs/images/hero-detailed.png)
 
 > 图中为实机渲染的详细版胶囊（测试数据）。简略版与详细版可以随时在右键菜单或设置里切换。
 
 ## 这是什么
 
-**Agent HUD** 是一个常驻桌面的轻量任务浮窗，用来实时查看 DeepSeek Harness（DSH）的任务进度。
+**DSH Agent HUD** 是一个常驻桌面的轻量任务浮窗，用来实时查看 DeepSeek Harness（DSH）的任务进度。
 
 它由两部分组成，互不打扰：
 
@@ -50,7 +50,7 @@
 
 当前步骤摘要按以下优先级生成：
 
-1. **模型自报**（可选）：接上 `@local/agent-hud-prompt` 小插件后，模型会在开始任务或切换阶段时自己说一句，例如“把 Agent HUD 自报插件装进 DSH，并验证提示词已经生效”“正在重做任务摘要表达”。
+1. **模型自报**（可选）：接上 `@local/agent-hud-prompt` 小插件后，模型会在开始任务或切换阶段时自己说一句，例如“把 DSH Agent HUD 自报插件装进 DSH，并验证提示词已经生效”“正在重做任务摘要表达”。
 2. **任务目录**：优先取任务树里正在进行的那一项。
 3. **实时事件**：思考 / 调用工具 / 运行命令 / 等后台 / 完成 / 报错。
 
@@ -360,7 +360,7 @@ node tests/test_intent_summary.mjs
 ## FAQ
 
 **Q：这个软件叫什么？仓库名叫什么？**
-A：软件名 **Agent HUD**；GitHub 仓库建议叫 **`dsh-agent-hud`**，一眼能看出是给 DSH 用的桌面 HUD。
+A：软件名 **DSH Agent HUD**；GitHub 仓库叫 **`dsh-agent-hud`**。
 
 **Q：任务跑完后为什么过一会儿鲸鱼小框不见了？**
 A：默认 `quiet.mode = hide`：完成/空闲后先全亮停留 8 秒，再一次性收成小鲸鱼圆章（不占空间）。点一下圆章就回来；右键 → 设置可以改成“淡化”“始终显示”或调整停留秒数。
@@ -392,7 +392,7 @@ A：`Stop-Process -Id (Get-Content "$env:APPDATA\AgentHUD\watch.pid")`。停止�
 ## 致谢与声明
 
 - 感谢 DeepSeek Harness 提供的本地会话、任务树与子智能体会话数据，以及官方品牌鲸鱼图形素材；鲸鱼图形与 DeepSeek / DeepSeek Harness 相关商标权益归其权利人所有。
-- Agent HUD 是社区爱好者工具，不是 DeepSeek 官方产品，也不代表官方立场。
+- DSH Agent HUD 是社区爱好者工具，不是 DeepSeek 官方产品，也不代表官方立场。
 - 依赖：[Python](https://www.python.org/) / Tkinter / [Pillow](https://python-pillow.org/)、Windows PowerShell、DeepSeek Harness 本地运行时（可选）。
 ## 许可证
 
