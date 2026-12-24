@@ -1,0 +1,21 @@
+{
+  "name": "@local/agent-hud-prompt",
+  "version": "0.1.0",
+  "description": "Agent HUD companion prompt: lets the model write its own one-line current-step intent for the desktop HUD. Host-only; registers one constant system prompt section.",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

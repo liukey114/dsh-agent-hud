@@ -1,0 +1,16 @@
+# Local runtime / personal state
+config.json
+progress.json
+alert.json
+*.pid
+*.log
+*.tmp
+*.bak*
+__pycache__/
+*.pyc
+.ptc-repl*
+/qa/
+/screenshots/
+/docs/DEVLOG.md
+/design/v3_settings_mockup.png
+/design/v3_simple_mode.png

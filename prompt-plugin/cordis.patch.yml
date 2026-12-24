@@ -1,0 +1,3 @@
+- insert:
+    - id: agent-hud-prompt
+      name: '@local/agent-hud-prompt'

@@ -1,0 +1,20 @@
+{
+  "status": "running",
+  "summary": "正在扫描工作区里的 128 个项目文件并建立索引",
+  "step": 3,
+  "total_steps": 8,
+  "project": "台风素材库",
+  "model": "DeepSeek-V4.1-Flash",
+  "elapsed_sec": 125,
+  "tokens": 123456,
+  "cache_hit_pct": 94.0,
+  "cost": 0.42,
+  "background_tasks": 1,
+  "updated_at": 1766500000,
+  "error": "",
+  "logs": [
+    "启动任务：台风素材库 · 8 个步骤",
+    "扫描工作区：找到 48 个素材文件",
+    "运行命令：python build_thumbnails.py --workers 2"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "progress_path": "",
+  "opacity": 1.0,
+  "log_lines": 200,
+  "summary_mode": "local",
+  "appearance": {
+    "mode": "simple",
+    "show_tasks": true,
+    "tasks_collapsed": true
+  },
+  "quiet": {
+    "mode": "hide",
+    "fade_opacity": 0.2,
+    "delay_sec": 8.0
+  },
+  "shake": {
+    "enabled": true,
+    "leg_px": 16.0,
+    "window_sec": 0.5,
+    "margin_px": 32.0
+  },
+  "flash": {
+    "enabled": false,
+    "api_key": "",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-chat",
+    "timeout_sec": 10.0,
+    "min_interval_sec": 8.0,
+    "max_chars": 1200
+  },
+  "window": {
+    "x": null,
+    "y": null,
+    "collapsed": false
+  },
+  "popup": {
+    "width": 640,
+    "height": 380
+  },
+  "theme": {
+    "preset": "amber",
+    "running": {
+      "head": "#FFF0C4",
+      "tail": "#E8A33D",
+      "fps": 15,
+      "period": 4.6,
+      "trail": 0.62,
+      "width": 3.0,
+      "alpha": 0.95
+    },
+    "waiting": {
+      "head": "#ECC26E",
+      "tail": "#B48948",
+      "fps": 10,
+      "period": 9.0,
+      "trail": 0.4,
+      "width": 2.4,
+      "alpha": 0.72
+    },
+    "error": {
+      "head": "#FF8A80",
+      "tail": "#FFB054",
+      "fps": 15,
+      "period": 2.4,
+      "trail": 0.55,
+      "width": 3.2,
+      "alpha": 1.0
+    }
+  }
+}

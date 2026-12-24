@@ -1,0 +1,41 @@
+{
+  "name": "@local/agent-hud",
+  "version": "0.3.0",
+  "description": "Agent HUD: a desktop floating progress capsule for DeepSeek Harness, with a sidebar theme console.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./assets/plugin-icon.png"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "agent_hud.py",
+    "progress_writer.py",
+    "demo_progress.py",
+    "assets/deepseek-whale.png",
+    "assets/deepseek-whale.svg",
+    "assets/plugin-icon.png",
+    "locale",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}
