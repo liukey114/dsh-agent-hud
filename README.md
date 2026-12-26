@@ -232,6 +232,32 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\watch_dsh.ps1 -Session
 - 新版 DSH 会以新的一轮用户消息重置本轮步数、Token 与计时；不同 DSH 版本的会话日志结构可能变化，如果不再更新，请先跑 `-Once` 看输出，必要时更新 `dsh_snapshot.mjs`。
 - 停止观察器：`Stop-Process -Id (Get-Content "$env:APPDATA\AgentHUD\watch.pid")`；日志在 `%APPDATA%\AgentHUD\watch.log`。
 
+### 在 DSH 边栏一键启动（HUD 控制卡）
+
+![DSH 边栏 HUD 控制卡](docs/images/dsh_sidebar_control_card.jpg)
+
+不想输命令，也可以从 DSH 左侧边栏的 **HUD 控制卡** 启动：
+
+1. 这是一个独立的小插件 `@local/agent-hud-control`，位于 `control-plugin/`；它只注册一个侧边栏卡片和下面两个只读/启动接口，**不订阅任何 DSH 模型/会话事件**，也不随 DSH 启动自动拉起 HUD：
+
+   | 接口 | 作用 |
+   | --- | --- |
+   | `GET /api/agent-hud-control/status` | 读 `hud.pid` / `watch.pid`，返回悬浮窗与只读观察器是否在运行及 PID |
+   | `POST /api/agent-hud-control/start` | 仅在 HUD 未运行时调用 `start_hud.vbs`；已在运行则直接返回当前状态，不会多开 |
+
+2. 安装到本机 DSH desktop profile（只需一次）：
+
+   ```powershell
+   $profileDir = Join-Path $USERPROFILE '.dsh\profiles\desktop'
+   # 1) 在 $profileDir\package.json 的 dependencies 加：
+   #    "@local/agent-hud-control": "link:D:/DSH/AgentHUD/control-plugin"
+   #    并在 dsh.profile.bundles 末尾加 "@local/agent-hud-control"
+   # 2) 给 profile 建本地链接（Windows 目录联结）：
+   New-Item -ItemType Junction -Path "$profileDir\node_modules\@local\agent-hud-control" -Target "D:\DSH\AgentHUD\control-plugin"
+   ```
+
+3. 打开/重载 DSH 后，侧边栏会出现 **HUD 控制卡**：卡片会显示悬浮窗、只读观察器各自的运行状态和 PID，并每 2 秒自动刷新；需要时点 **启动 HUD** 即可（等同双击 `start_hud.vbs`）。HUD 用右键菜单退出后，回到卡片再点一次即可重新打开；重复点击不会多开窗口。修改卡片源码后运行 `node tools/build_control_client.mjs` 重新生成 `control-plugin/client.js`。
+
 ### 可选：让模型自己说“我在干什么”
 
 自报插件由一小段固定系统提示词组成，让模型在开始多步任务、明显切换阶段后执行一次：
@@ -323,8 +349,11 @@ progress_writer.py      进度写入端：原子更新、日志截断、CLI/JSON
 demo_progress.py        模拟写入端：running → waiting_background → done
 watch_dsh.ps1           只读旁路观察器（PowerShell）
 dsh_snapshot.mjs        把 DSH 会话日志投影成 progress/alert 数据
+start_hud.vbs           Windows 静默一键启动 HUD + 观察器（开机自启也指向它）
 hud_intent.py           模型自报当前步骤的小工具
 prompt-plugin/          可选 DSH 提示词插件 @local/agent-hud-prompt（只注入一段固定提示）
+control-plugin/         DSH 边栏 HUD 控制卡插件 @local/agent-hud-control（仅状态查询与一键启动）
+tools/                  构建脚本（含 build_control_client.mjs）
 config.example.json     全部配置项与默认值
 progress.example.json   进度数据示例
 assets/                 官方 DeepSeek 鲸鱼图形素材（PNG/SVG）与图标

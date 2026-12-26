@@ -1,0 +1,3 @@
+- insert:
+    - id: agent-hud-control
+      name: '@local/agent-hud-control'
